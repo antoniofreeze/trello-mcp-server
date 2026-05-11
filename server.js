@@ -101,7 +101,7 @@ function createMcpServer() {
 
   server.tool("getBoardMembers", { boardId: z.string() }, async ({ boardId }) => runTrelloTool(async () => {
     const r = await axios.get(`https://api.trello.com/1/boards/${boardId}/members`, {
-      params: trelloParams()
+      params: trelloParams({ fields: "fullName,username,initials" })
     });
 
     return jsonResponse(
@@ -109,7 +109,7 @@ function createMcpServer() {
         id: m.id,
         fullName: m.fullName,
         username: m.username,
-        initials: m.initials
+        initials: m.initials ?? ""
       }))
     );
   }));
